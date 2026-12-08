@@ -1,5 +1,5 @@
 /** Exportar / importar respaldos y cambio de contraseña. */
-import { post, url } from '../api.js';
+import { post, url, enDemo, descargarDemo } from '../api.js';
 import { esAdmin } from '../estado.js';
 import { h, campo, formulario, aviso, confirmar } from '../ui.js';
 
@@ -13,7 +13,14 @@ async function leer(form) {
 }
 
 export function montar(contenedor, { refrescar }) {
-  const descarga = (ruta, texto, params) => h('a', { class: 'boton boton--sec', href: url(ruta, params), download: '' }, texto);
+  const descarga = (ruta, texto, params) => h('a', {
+    class: 'boton boton--sec', href: url(ruta, params), download: '',
+    onclick: (ev) => {
+      if (!enDemo()) return;
+      ev.preventDefault();
+      descargarDemo(ruta, params).catch((error) => aviso(error.message, true));
+    },
+  }, texto);
 
   const importar = (titulo, accept, enviar) => h('div', {}, h('h2', {}, titulo), formulario({
     clase: 'rejilla', boton: 'Importar',
