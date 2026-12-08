@@ -1,0 +1,27 @@
+/* Estructura de página y rejillas. Los @media solo amplían el diseño. */
+.cabecera { position: sticky; top: 0; z-index: 5; background: var(--marca); color: #fff; }
+.cabecera__barra { display: flex; justify-content: space-between; align-items: center; gap: .5rem; padding: .6rem 1rem; }
+.marca { display: flex; align-items: center; gap: .5rem; color: #fff; text-decoration: none; font-weight: 700; font-size: 1.1rem; }
+.cabecera__cuenta { display: flex; align-items: center; gap: .5rem; font-size: .85rem; }
+.cabecera__cuenta span { display: none; }
+
+.menu { display: flex; gap: .25rem; overflow-x: auto; padding: 0 .5rem; scrollbar-width: none; }
+.menu a { white-space: nowrap; color: #c8d1e8; text-decoration: none; padding: .65rem .7rem; border-bottom: 3px solid transparent; }
+.menu a[aria-current="page"] { color: #fff; border-bottom-color: #fff; font-weight: 600; }
+
+.contenido { max-width: 1200px; margin: 0 auto; padding: 1rem 1rem 5rem; }
+.rejilla { display: grid; gap: .75rem; grid-template-columns: minmax(0, 1fr); }
+.acciones { display: flex; flex-wrap: wrap; gap: .5rem; }
+.barra { display: flex; flex-wrap: wrap; gap: .75rem; align-items: end; margin-bottom: 1rem; }
+.barra > * { flex: 1 1 100%; }
+
+@media (min-width: 640px) {
+  .rejilla--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rejilla__ancho { grid-column: 1 / -1; }
+  .barra > * { flex: 1 1 180px; }
+  .barra > .boton { flex: 0 0 auto; }
+  .cabecera__cuenta span { display: inline; }
+}
+@media (min-width: 900px) {
+  .contenido { padding: 1.5rem 1.5rem 5rem; }
+}
