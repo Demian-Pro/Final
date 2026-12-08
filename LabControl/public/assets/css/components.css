@@ -1,0 +1,72 @@
+.tarjeta { background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio); padding: 1rem; }
+.vacio { text-align: center; color: var(--suave); padding: 2rem 1rem; }
+
+/* ---------- Semáforo ---------- */
+.estado-disponible     { --color: var(--verde);    --tinta: #fff; }
+.estado-en_uso         { --color: var(--azul);     --tinta: #fff; }
+.estado-falla_menor    { --color: var(--amarillo); --tinta: #231a00; }
+.estado-fuera_servicio { --color: var(--rojo);     --tinta: #fff; }
+
+.leyenda { display: grid; grid-template-columns: repeat(2, 1fr); gap: .5rem; margin-bottom: 1rem; }
+.leyenda button {
+  display: flex; align-items: center; gap: .5rem; text-align: left; font: inherit; font-size: .85rem; cursor: pointer;
+  background: var(--superficie); border: 1px solid var(--borde); border-left: 8px solid var(--color); border-radius: 8px; padding: .5rem .6rem;
+}
+.leyenda strong { font-size: 1.25rem; }
+.leyenda button[aria-pressed="true"] { border-color: var(--color); box-shadow: 0 0 0 2px var(--color); }
+@media (min-width: 640px) { .leyenda { grid-template-columns: repeat(4, 1fr); } }
+
+/* ---------- Mapa de salas ---------- */
+.sala { margin-bottom: 1.5rem; }
+.pizarron { background: var(--marca); color: #fff; text-align: center; font-size: .75rem; border-radius: 6px; padding: .25rem; margin: .5rem auto 1rem; max-width: 320px; }
+.mesas { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
+.mesa { background: #e8dccb; border: 2px solid #c9b595; border-radius: var(--radio); padding: .6rem; }
+.mesa__nombre { font-size: .75rem; font-weight: 700; color: #6b5532; margin-bottom: .4rem; }
+.mesa__puestos { display: grid; grid-template-columns: repeat(2, 1fr); gap: .5rem; }
+.puesto {
+  display: flex; flex-direction: column; align-items: center; gap: .1rem; min-height: 84px; justify-content: center; position: relative;
+  font: inherit; cursor: pointer; background: var(--color); color: var(--tinta); border: 0; border-radius: 10px; padding: .5rem .25rem;
+}
+.puesto strong { font-size: .85rem; }
+.puesto small { font-size: .72rem; }
+.puesto__aviso { position: absolute; top: 4px; right: 6px; font-size: .7rem; font-weight: 700; background: #fff; color: #17202f; border-radius: 99px; padding: 0 .35rem; }
+
+/* ---------- Etiquetas ---------- */
+.chip { display: inline-block; font-size: .75rem; font-weight: 600; border-radius: 99px; padding: .15rem .6rem; background: var(--color, #e6eaf3); color: var(--tinta, var(--texto)); }
+.chips { display: flex; flex-wrap: wrap; gap: .3rem; }
+
+.ficha { display: grid; grid-template-columns: auto 1fr; gap: .3rem .75rem; margin: .75rem 0; font-size: .9rem; }
+.ficha dt { color: var(--suave); }
+.ficha dd { margin: 0; overflow-wrap: anywhere; }
+
+/* ---------- Tablas: tarjetas en móvil, tabla en pantallas grandes ---------- */
+.tabla { width: 100%; border-collapse: collapse; }
+.tabla thead { display: none; }
+.tabla tr { display: block; background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio); padding: .6rem .8rem; margin-bottom: .6rem; }
+.tabla td { display: flex; justify-content: space-between; gap: 1rem; padding: .2rem 0; text-align: right; overflow-wrap: anywhere; }
+.tabla td::before { flex: none; content: attr(data-label); color: var(--suave); font-size: .8rem; text-align: left; }
+@media (min-width: 900px) {
+  .tabla { background: var(--superficie); border: 1px solid var(--borde); }
+  .tabla thead { display: table-header-group; }
+  .tabla tr { display: table-row; }
+  .tabla th, .tabla td { display: table-cell; text-align: left; padding: .6rem; border-bottom: 1px solid var(--borde); font-size: .875rem; vertical-align: top; }
+  .tabla td::before { content: none; }
+}
+
+.casillas { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: .4rem; }
+.casilla { display: flex; align-items: center; gap: .5rem; font-weight: 400; margin: 0; min-height: 32px; }
+fieldset { border: 1px solid var(--borde); border-radius: 8px; margin: 0; }
+legend { font-size: .875rem; font-weight: 600; }
+
+.lista { list-style: none; padding: 0; margin: .75rem 0 0; }
+.lista li { display: flex; justify-content: space-between; align-items: center; gap: .5rem; padding: .35rem 0; border-top: 1px solid var(--borde); }
+
+/* ---------- Diálogo y avisos ---------- */
+.dialogo { width: min(640px, calc(100% - 1rem)); max-height: 92dvh; border: 0; border-radius: var(--radio); padding: 1rem; color: var(--texto); }
+.dialogo::backdrop { background: rgb(10 16 30 / .6); }
+.dialogo__cabecera { display: flex; justify-content: space-between; align-items: start; gap: 1rem; margin-bottom: .5rem; }
+
+.avisos { position: fixed; left: 1rem; right: 1rem; bottom: 1rem; display: grid; gap: .5rem; z-index: 20; pointer-events: none; }
+.aviso { background: var(--marca); color: #fff; border-radius: 8px; padding: .75rem 1rem; box-shadow: 0 6px 20px rgb(0 0 0 / .25); }
+.aviso--error { background: var(--peligro); }
+@media (min-width: 640px) { .avisos { left: auto; width: 360px; } }
